@@ -107,11 +107,15 @@
         <div class="tabs">
           ${c.overlays.map((o, i) => `<button class="tab${i === 0 ? ' on' : ''}" data-i="${i}"><b>${o.code}</b>${o.label}</button>`).join('')}
         </div>
-        <div class="stage"><img id="stage-img" src="${views[0].src}" alt="${views[0].label}"></div>
+        <div class="stage" id="stage">
+          <aside class="fp fp-left" id="fp-left"></aside>
+          <div class="frame"><img id="stage-img" src="${views[0].src}" alt="${views[0].label}"><div class="boxes" id="boxes"></div></div>
+          <aside class="fp fp-right" id="fp-right"></aside>
+        </div>
         <div class="strip">
           ${c.images.map((src, i) => `<button data-i="${c.overlays.length + i}" aria-label="原圖 ${i + 1}"><img src="${src}" alt="" loading="lazy"><span>P${i + 1}</span></button>`).join('')}
         </div>
-        <div class="viewer-note">上方為參考線圖解，下方為原始截圖。${c.note || ''}</div>
+        <div class="viewer-note">上方分頁為參考線圖解，下方為原始截圖；點原始截圖會在兩側顯示美的形式原理與感受詞。${c.note || ''}</div>
       </section>
 
       <section class="palette">
@@ -136,12 +140,73 @@
       </nav>`;
 
     const img = document.getElementById('stage-img');
+    const stage = document.getElementById('stage');
     const buttons = main.querySelectorAll('.tab, .strip button');
-    buttons.forEach(b => b.addEventListener('click', () => {
-      const v = views[+b.dataset.i];
+    const show = i => {
+      const v = views[i];
       img.src = v.src; img.alt = v.label;
-      buttons.forEach(x => x.classList.toggle('on', x === b));
-    }));
+      buttons.forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+      const p = i - c.overlays.length;               // 原圖序號；參考線圖解為負數
+      stage.classList.toggle('with-panels', p >= 0);
+      if (p >= 0) renderFormal(c, p);
+      else clearBoxes();
+    };
+    buttons.forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+    show(0);
+  }
+
+
+  /* ---------- 美的形式原理＋感受詞 ---------- */
+  const AXES = window.AXES || [];
+  const ZH = {};
+  AXES.forEach(a => { a.left.forEach((w, i) => ZH[w] = a.leftZh[i]); a.right.forEach((w, i) => ZH[w] = a.rightZh[i]); });
+  const zh = w => ZH[w] || w;
+  function clearBoxes() { const b = document.getElementById('boxes'); if (b) b.innerHTML = ''; }
+  function drawBoxes(list) {
+    const b = document.getElementById('boxes');
+    b.innerHTML = (list || []).map(([x, y, w, h]) =>
+      `<i style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></i>`).join('');
+  }
+  function principleItem(pr, k, isMain) {
+    return `<li class="pr${isMain ? ' main' : ''}" data-k="${k}">
+      <h4>${pr.name}</h4>
+      <dl><dt>WHERE</dt><dd>${pr.where}</dd><dt>WHY</dt><dd>${pr.effect}</dd></dl>
+    </li>`;
+  }
+  function renderFormal(c, p) {
+    const f = (c.formal || [])[p];
+    const L = document.getElementById('fp-left');
+    const R = document.getElementById('fp-right');
+    clearBoxes();
+    if (!f) {
+      L.innerHTML = `<h3 class="fp-head">美的形式原理</h3><p class="fp-empty">P${p + 1} 尚未討論</p>`;
+      R.innerHTML = `<h3 class="fp-head">感受詞</h3><p class="fp-empty">P${p + 1} 尚未討論</p>`;
+      return;
+    }
+    const all = [f.main, ...(f.others || [])];
+    L.innerHTML = `<h3 class="fp-head">美的形式原理</h3>
+      <ul class="prs">${all.map((pr, k) => principleItem(pr, k, k === 0)).join('')}</ul>
+      <p class="fp-hint">滑過原理，圖上會標出位置</p>`;
+    L.querySelectorAll('.pr').forEach(li => {
+      li.addEventListener('mouseenter', () => { drawBoxes(all[+li.dataset.k].box); li.classList.add('hl'); });
+      li.addEventListener('mouseleave', () => { clearBoxes(); li.classList.remove('hl'); });
+    });
+    const scale = f.scale || [];
+    R.innerHTML = `<h3 class="fp-head">感受詞</h3>
+      <div class="tags">${(f.tags || []).map(t => `<span>${zh(t)}</span>`).join('')}</div>
+      <button class="fp-toggle" aria-expanded="false">詳細刻度 <span>＋</span></button>
+      <ol class="axes">${AXES.map((a, k) => {
+        const v = scale[k];
+        return `<li><span>${a.leftZh[0]}</span>
+          <span class="track">${[1, 2, 3, 4, 5].map(n => `<b class="${n === v ? 'on' : ''}"></b>`).join('')}</span>
+          <span>${a.rightZh[0]}</span></li>`;
+      }).join('')}</ol>`;
+    const tg = R.querySelector('.fp-toggle');
+    tg.addEventListener('click', () => {
+      const open = R.classList.toggle('open');
+      tg.setAttribute('aria-expanded', open);
+      tg.querySelector('span').textContent = open ? '－' : '＋';
+    });
   }
 
   if (page === 'index') renderIndex();
