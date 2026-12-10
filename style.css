@@ -86,7 +86,7 @@ img { display: block; max-width: 100%; }
 .row-btn {
   display: grid;
   grid-template-columns: 140px 1fr 160px;
-  align-items: baseline;
+  align-items: center;
 }
 .index-head {
   border-bottom: var(--line);
@@ -104,10 +104,14 @@ img { display: block; max-width: 100%; }
 .row-btn:focus:not(:focus-visible) { outline: none; }
 .row-btn .no { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .row-btn .zh { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
-.row-btn .zh .fam { padding: 0; color: var(--mute); margin-right: 10px; }
+.row-btn .zh .fam { padding: 0; color: var(--accent); margin-right: 10px; }
 .row-btn .count { text-align: right; font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.row-btn .count::after { content: "＋"; margin-left: 10px; font-size: 24px; font-weight: 400; vertical-align: middle; }
-.row.open .row-btn .no { color: var(--accent); }
+.row-btn .count { display: flex; justify-content: flex-end; align-items: center; }
+.row-btn .count::after { content: "＋"; margin-left: 10px; font-size: 24px; font-weight: 400; }
+.row.open .row-btn,
+.row.open .row-btn:hover { background: var(--accent); color: var(--ink); }
+.row.open .row-btn .no,
+.row.open .row-btn .zh .fam { color: var(--ink); }
 .row.open .row-btn .count::after { content: "－"; }
 
 .panel { display: none; border-top: var(--line); }
@@ -132,12 +136,12 @@ img { display: block; max-width: 100%; }
 .style-hero .intro { padding: 32px var(--pad) 16px; font-size: 16px; }
 .traits { list-style: none; border-top: var(--hair); }
 .traits li {
-  display: grid; grid-template-columns: 72px 1fr; align-items: baseline;
+  display: grid; grid-template-columns: 72px 1fr; align-items: center; column-gap: 0;
   padding: 12px var(--pad);
   border-bottom: var(--hair);
 }
 .traits li:last-child { border-bottom: none; }
-.traits .tn { grid-row: span 2; font-size: 36px; line-height: 1; font-weight: 700; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.traits .tn { grid-row: 1 / span 2; align-self: center; font-size: 36px; line-height: 1; font-weight: 700; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .traits b { font-weight: 700; }
 .traits p { grid-column: 2; font-size: 14px; color: #333; }
 
