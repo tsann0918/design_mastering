@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美感提升｜Design Case Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+
+<header class="topbar">
+  <a class="brand" href="index.html">美感提升<span>Design Case Archive</span></a>
+  <nav>
+    <a href="#styles">風格 Styles</a>
+    <a href="#about">關於 About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1 class="hero-title">設計案例<br>資料庫</h1>
+  <div class="hero-side">
+    <p class="hero-en">Design<br>Case<br>Archive</p>
+    <dl class="stats">
+      <div><dt>案例 Cases</dt><dd id="stat-cases">00</dd></div>
+      <div><dt>風格 Styles</dt><dd id="stat-styles">00</dd></div>
+      <div><dt>更新 Updated</dt><dd id="stat-updated">—</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="index" id="styles">
+  <div class="index-head">
+    <span>No.</span><span>風格</span><span>Style</span><span class="num">案例</span>
+  </div>
+  <div id="style-list"></div>
+</section>
+
+<footer class="footer" id="about">
+  <p>菁英培訓計劃 ・ 美感提升。蒐集看到覺得好看的設計作品，用固定的分析架構拆解：網格、字體、字距、字級、版面、系統、概念與客群。</p>
+  <p class="mono">Index — International Typographic Style</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="style.js"></script>
+</body>
+</html>
