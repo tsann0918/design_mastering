@@ -31,9 +31,9 @@ window.CASES = [
     added: '2026.12.10',
     cover: 'img/01/spread-2-colour.jpg',
     overlays: [
-      { code: '01—A', label: 'T1 跨頁 Spread 2/11', src: 'img/01/overlay-a-t1.jpg' },
-      { code: '01—B', label: '色彩跨頁 Colour', src: 'img/01/overlay-b-colour.jpg' },
-      { code: '01—C', label: '食譜跨頁 Spread 7/11', src: 'img/01/overlay-c-recipe.jpg' }
+      { code: '01—A', label: 'T1 跨頁 2/11', src: 'img/01/overlay-a-t1.jpg' },
+      { code: '01—B', label: '色彩跨頁', src: 'img/01/overlay-b-colour.jpg' },
+      { code: '01—C', label: '食譜跨頁 7/11', src: 'img/01/overlay-c-recipe.jpg' }
     ],
     images: [
       'img/01/spread-1-sound.jpg',

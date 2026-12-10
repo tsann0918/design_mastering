@@ -23,20 +23,19 @@
         <a class="card" href="case.html?id=${c.id}" target="_blank" rel="noopener">
           <div class="thumb"><img src="${c.cover}" alt="${c.title}" loading="lazy"></div>
           <div class="meta">
-            <div class="cno">Case ${c.id}</div>
+            <div class="cno">${c.id}</div>
             <h3>${c.title}</h3>
-            <div class="sub">${c.type} ${c.typeEn} ・ ${c.client}</div>
-            <div class="go">開啟案例 Open case ↗</div>
+            <div class="sub">${c.type} ・ ${c.client}</div>
+            <div class="go">開啟案例 ↗</div>
           </div>
         </a>`).join('');
       const fill = (3 - (items.length % 3)) % 3;
-      const empties = Array.from({ length: fill }, () => '<div class="card empty">下一個案例 Next case</div>').join('');
+      const empties = Array.from({ length: fill }, () => '<div class="card empty">下一個案例</div>').join('');
       return `
         <div class="row" id="style-${s.no}">
           <button class="row-btn" aria-expanded="false">
             <span class="no">${s.no}/</span>
-            <span class="zh"><small>${s.family} →</small>${s.name}</span>
-            <span class="en">${s.familyEn} → ${s.nameEn}</span>
+            <span class="zh"><span class="fam">${s.family} →</span>${s.name}</span>
             <span class="count">${pad(items.length)}</span>
           </button>
           <div class="panel">
@@ -44,14 +43,14 @@
               <div class="name">
                 <h2>${s.name}</h2>
                 <div class="en">${s.nameEn}</div>
-                <div class="family">風格家族 Family　${s.family} ${s.familyEn}</div>
+                <div class="family">風格家族　${s.family}</div>
               </div>
               <div>
                 <p class="intro">${s.intro}</p>
                 <ol class="traits">
                   ${s.traits.map((t, i) => `
                     <li><span class="tn">${pad(i + 1)}</span>
-                      <div><b>${t[0]}</b><span class="ten">${t[1]}</span></div>
+                      <div><b>${t[0]}</b></div>
                       <p>${t[2]}</p></li>`).join('')}
                 </ol>
               </div>
@@ -96,10 +95,10 @@
         <div class="case-title">
           <h1>${c.title}</h1>
           <dl class="case-meta">
-            <div><dt>客戶 Client</dt><dd>${c.client}</dd></div>
-            <div><dt>類型 Type</dt><dd>${c.type} ${c.typeEn}</dd></div>
-            <div><dt>風格 Style</dt><dd><a href="index.html#style-${s.no}">${s.name || ''}</a></dd></div>
-            <div><dt>收錄 Added</dt><dd>${c.added}</dd></div>
+            <div><dt>客戶</dt><dd>${c.client}</dd></div>
+            <div><dt>類型</dt><dd>${c.type}</dd></div>
+            <div><dt>風格</dt><dd><a href="index.html#style-${s.no}">${s.name || ''}</a></dd></div>
+            <div><dt>收錄</dt><dd>${c.added}</dd></div>
           </dl>
         </div>
       </section>
@@ -112,11 +111,11 @@
         <div class="strip">
           ${c.images.map((src, i) => `<button data-i="${c.overlays.length + i}" aria-label="原圖 ${i + 1}"><img src="${src}" alt="" loading="lazy"><span>P${i + 1}</span></button>`).join('')}
         </div>
-        <div class="viewer-note">參考線圖解 Grid overlays ・ 下方為原始截圖 Original spreads。${c.note || ''}</div>
+        <div class="viewer-note">上方為參考線圖解，下方為原始截圖。${c.note || ''}</div>
       </section>
 
       <section class="palette">
-        <div class="lbl">色票<small>Palette</small></div>
+        <div class="lbl">色票</div>
         <div class="swatches">${c.palette.map(h => `<div><i style="background:${h}"></i><span>${h}</span></div>`).join('')}</div>
       </section>
 
@@ -125,16 +124,15 @@
           <div class="sec-head">
             <div class="sec-key">${sec.key}</div>
             <h2>${sec.zh}</h2>
-            <div class="en">${sec.en}</div>
           </div>
           <ul class="items">
-            ${sec.items.map(it => `<li><div class="f">${it[0]}<small>${it[1]}</small></div><p>${it[2]}</p></li>`).join('')}
+            ${sec.items.map(it => `<li><div class="f">${it[0]}</div><p>${it[2]}</p></li>`).join('')}
           </ul>
         </section>`).join('')}
 
       <nav class="case-nav">
-        ${prev ? `<a href="case.html?id=${prev.id}">← ${prev.id} ${prev.title}</a>` : '<a href="index.html">← 回到索引 Index</a>'}
-        ${next ? `<a href="case.html?id=${next.id}">${next.id} ${next.title} →</a>` : '<a href="index.html">回到索引 Index →</a>'}
+        ${prev ? `<a href="case.html?id=${prev.id}">← ${prev.id} ${prev.title}</a>` : '<a href="index.html">← 回到索引</a>'}
+        ${next ? `<a href="case.html?id=${next.id}">${next.id} ${next.title} →</a>` : '<a href="index.html">回到索引 →</a>'}
       </nav>`;
 
     const img = document.getElementById('stage-img');
