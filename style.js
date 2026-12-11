@@ -25,7 +25,7 @@
           <div class="meta">
             <div class="cno">${c.id}</div>
             <h3>${c.title}</h3>
-            <div class="sub">${c.type} ・ ${c.client}</div>
+            <div class="sub">${[c.type, c.client].filter(Boolean).join(' ・ ')}</div>
             <div class="go">開啟案例 ↗</div>
           </div>
         </a>`).join('');
@@ -95,7 +95,7 @@
         <div class="case-title">
           <h1>${c.title}</h1>
           <dl class="case-meta">
-            <div><dt>客戶</dt><dd>${c.client}</dd></div>
+            ${c.client ? `<div><dt>客戶</dt><dd>${c.client}</dd></div>` : ''}
             <div><dt>類型</dt><dd>${c.type}</dd></div>
             <div><dt>風格</dt><dd><a href="index.html#style-${s.no}">${s.name || ''}</a></dd></div>
             <div><dt>收錄</dt><dd>${c.added}</dd></div>
@@ -104,7 +104,7 @@
       </section>
 
       <section class="viewer">
-        <div class="tabs">
+        <div class="tabs"${c.overlays.length ? '' : ' hidden'}>
           ${c.overlays.map((o, i) => `<button class="tab${i === 0 ? ' on' : ''}" data-i="${i}"><b>${o.code}</b>${o.label}</button>`).join('')}
         </div>
         <div class="stage" id="stage">
@@ -112,10 +112,10 @@
           <div class="frame"><img id="stage-img" src="${views[0].src}" alt="${views[0].label}"><div class="boxes" id="boxes"></div></div>
           <aside class="fp fp-right" id="fp-right"></aside>
         </div>
-        <div class="strip">
+        <div class="strip" style="grid-template-columns: repeat(${Math.min(Math.max(c.images.length, 5), 7)}, 1fr)">
           ${c.images.map((src, i) => `<button data-i="${c.overlays.length + i}" aria-label="原圖 ${i + 1}"><img src="${src}" alt="" loading="lazy"><span>P${i + 1}</span></button>`).join('')}
         </div>
-        <div class="viewer-note">上方分頁為參考線圖解，下方為原始截圖；點原始截圖會在兩側顯示美的形式原理與感受詞。${c.note || ''}</div>
+        <div class="viewer-note">${c.overlays.length ? '上方分頁為參考線圖解，下方為原始截圖；點原始截圖會在兩側顯示美的形式原理與感受詞。' : '點下方圖片切換；兩側為美的形式原理與感受詞。'}${c.note || ''}</div>
       </section>
 
       <section class="palette">

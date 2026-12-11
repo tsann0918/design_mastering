@@ -193,6 +193,7 @@ img { display: block; max-width: 100%; }
 /* viewer */
 .viewer { border-bottom: var(--line); }
 .tabs { display: flex; flex-wrap: wrap; border-bottom: var(--line); }
+.tabs[hidden] { display: none; }
 .tab {
   background: none; border: 0; border-right: var(--line);
   padding: 10px var(--pad); font: inherit; font-size: 13px; cursor: pointer; color: inherit;
